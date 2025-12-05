@@ -3,3 +3,10 @@ GET http://127.0.0.1:8000/
 
 ###
 GET http://127.0.0.1:8000/items/5?q=somequery
+
+### Aviationweather 
+curl -X 'GET' \
+  'https://aviationweather.gov/api/data/areafcst?region=aknorth' \
+  -H 'accept: text/plain'
+
+GET https://aviationweather.gov/api/data/areafcst?region=aknorth

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 import sys
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -120,3 +121,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# External API configuration
+# You can override these via environment variables:
+# - EXTERNAL_API_BASE_URL
+# - EXTERNAL_API_TIMEOUT (seconds, float)
+# - EXTERNAL_API_KEY
+EXTERNAL_API = {
+    'BASE_URL': os.environ.get('EXTERNAL_API_BASE_URL', 'https://aviationweather.gov'),
+    'TIMEOUT': float(os.environ.get('EXTERNAL_API_TIMEOUT', '10.0')),
+    'API_KEY': os.environ.get('EXTERNAL_API_KEY', ''),
+}
